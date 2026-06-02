@@ -1,0 +1,57 @@
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Build artifacts
+target/
+build/
+*.jar
+*.war
+*.ear
+*.class
+
+# Maven
+.m2/
+dependency-reduced-pom.xml
+
+# Gradle
+.gradle/
+*.gradle
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Log files
+*.log
+logs/
+
+# Java heap dump
+hs_err_pid*
+
+# Kotlin
+*.kt.bak
+
+# Temporary files
+tmp/
+temp/
