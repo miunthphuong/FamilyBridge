@@ -51,20 +51,6 @@
             <version>2.21.0</version>
         </dependency>
 
-        <!-- Anthropic Claude API for LLM -->
-        <dependency>
-            <groupId>com.anthropic</groupId>
-            <artifactId>anthropic-sdk</artifactId>
-            <version>0.1.0</version>
-        </dependency>
-
-        <!-- For embeddings/vector search -->
-        <dependency>
-            <groupId>io.pinecone</groupId>
-            <artifactId>pinecone-client</artifactId>
-            <version>0.1.0</version>
-        </dependency>
-
         <!-- MapStruct for DTOs -->
         <dependency>
             <groupId>org.mapstruct</groupId>
@@ -106,6 +92,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
             </plugin>
         </plugins>
     </build>
