@@ -5,10 +5,9 @@ FROM maven:3.9-eclipse-temurin-21 AS builder
 
 WORKDIR /build
 
-# Copy parent POM and settings
-COPY backend/pom.xml .
-COPY backend/common ./common
-COPY backend/auth-service ./auth-service
+# Copy the entire backend project so Maven can resolve the reactor
+COPY backend ./backend
+WORKDIR /build/backend
 
 # Build the auth service
 RUN mvn clean package -DskipTests -pl auth-service -am
@@ -23,7 +22,7 @@ RUN addgroup -g 1001 appuser && \
     adduser -D -u 1001 -G appuser appuser
 
 # Copy JAR from builder stage
-COPY --from=builder /build/auth-service/target/auth-service-*.jar app.jar
+COPY --from=builder /build/backend/auth-service/target/auth-service-*.jar app.jar
 
 # Set ownership
 RUN chown appuser:appuser /app
