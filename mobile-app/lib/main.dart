@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:familybridge_app/screens/home_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:familybridge_mobile/providers/auth_provider.dart';
+import 'package:familybridge_mobile/screens/home_screen.dart';
+import 'package:familybridge_mobile/screens/login_screen.dart';
 
 void main() {
   runApp(const FamilyBridgeApp());
@@ -10,13 +13,23 @@ class FamilyBridgeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'FamilyBridge AI',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        brightness: Brightness.light,
+    return ChangeNotifierProvider(
+      create: (_) => AuthProvider(),
+      child: MaterialApp(
+        title: 'FamilyBridge AI',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+          brightness: Brightness.light,
+        ),
+        home: Consumer<AuthProvider>(
+          builder: (context, authProvider, _) {
+            return authProvider.isAuthenticated ? const HomeScreen() : const LoginScreen();
+          },
+        ),
+        routes: {
+          '/home': (_) => const HomeScreen(),
+        },
       ),
-      home: const HomeScreen(),
     );
   }
 }

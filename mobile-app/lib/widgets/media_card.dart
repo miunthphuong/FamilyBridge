@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:familybridge_app/services/api_service.dart';
+import 'package:familybridge_mobile/services/api_service.dart';
 
 class MediaCard extends StatelessWidget {
   final MediaItem item;
@@ -11,6 +11,7 @@ class MediaCard extends StatelessWidget {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 3,
+      clipBehavior: Clip.hardEdge,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -20,6 +21,7 @@ class MediaCard extends StatelessWidget {
               child: Image.network(
                 item.thumbnailUrl!,
                 height: 180,
+                width: double.infinity,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
                   height: 180,
