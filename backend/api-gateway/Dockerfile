@@ -14,6 +14,6 @@ RUN addgroup -g 1001 appuser && adduser -D -u 1001 -G appuser appuser
 COPY --from=builder /build/backend/api-gateway/target/api-gateway-*.jar app.jar
 RUN chown appuser:appuser /app
 USER appuser
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 CMD wget --quiet --tries=1 --spider http://localhost:8080 || exit 1
-EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 CMD wget --quiet --tries=1 --spider http://localhost:4040/api/auth/health || exit 1
+EXPOSE 4040
 ENTRYPOINT ["java", "-Xmx512m", "-Xms256m", "-XX:+UseG1GC", "-jar", "app.jar"]

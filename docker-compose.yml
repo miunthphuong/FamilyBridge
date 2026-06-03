@@ -112,7 +112,7 @@ services:
       user-service:
         condition: service_started
     ports:
-      - "8080:8080"
+      - "4040:4040"
     networks:
       - familybridge-network
 

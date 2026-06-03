@@ -146,7 +146,7 @@ Service-specific properties are in `src/main/resources/application-{service}.pro
 ## Microservices Architecture
 
 ```
-API Gateway (Port 8080)
+API Gateway (Port 4040)
 ├── Auth Service (Port 8081)
 ├── User Service (Port 8082)
 ├── Family Service (Port 8083)
@@ -166,7 +166,7 @@ cd backend/api-gateway
 mvn spring-boot:run
 ```
 
-Access API through gateway: http://localhost:8080/api/
+Access API through gateway: http://localhost:4040/api/
 
 ## Common Development Tasks
 

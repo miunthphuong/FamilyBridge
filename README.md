@@ -264,7 +264,7 @@ See `/backend/database/schema.sql` for full DDL.
 ## API Documentation
 
 Full API documentation available at:
-- OpenAPI/Swagger: `http://localhost:8080/api/docs`
+- OpenAPI/Swagger: `http://localhost:4040/api/docs`
 - Postman Collection: `/docs/FamilyBridge-API.postman_collection.json`
 
 ## Success KPIs
