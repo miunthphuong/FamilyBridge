@@ -1,8 +1,8 @@
-version: '3.8'
-
 services:
   postgres:
-    image: postgres:16-alpine
+    build:
+      context: .
+      dockerfile: docker/postgres.Dockerfile
     container_name: familybridge-postgres
     environment:
       POSTGRES_USER: familybridge_user
@@ -12,6 +12,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d
     networks:
       - familybridge-network
     healthcheck:
